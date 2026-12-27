@@ -47,11 +47,9 @@ def plot(results):
             line = (val, x) if c == "u" else (x, val)
             a.plot(*line, col, label=f"Re {r.re:g}")
             a.plot(pts[0][~bad], pts[1][~bad], "o", mfc="none", c=col)
-            a.plot(pts[0][bad], pts[1][bad], "x", c=col, ms=8, mew=2)
     ax[0].set(xlabel="u", ylabel="y", title="u along x = 0.5")
     ax[1].set(xlabel="x", ylabel="v", title="v along y = 0.5")
     ax[0].plot([], [], "ko", mfc="none", label="Ghia et al. (1982)")
-    ax[0].plot([], [], "kx", mew=2, label="Ghia misprint")
     ax[0].legend()
     for a in ax:
         a.grid(alpha=0.3)

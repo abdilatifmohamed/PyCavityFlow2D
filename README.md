@@ -31,8 +31,8 @@ At Re 100 the main vortex strength is ψ = −0.1034, the same as Ghia's −0.10
 At Re 3200 a third small vortex shows up in the top-left corner, as Ghia also found.
 
 Two of Ghia's printed points don't fit their neighbours (v at x = 0.9063 for Re 400,
-u at y = 0.4531 for Re 3200) and look like printing errors. They're marked with a
-cross in the plot and left out of the error.
+u at y = 0.4531 for Re 3200) and look like printing errors. I leave them out of
+the plot and the error.
 
 I stopped at Re 3200. Above that this explicit solver gets very slow, and later
 studies found the cavity flow is no longer steady beyond Re ≈ 8000, so a steady
