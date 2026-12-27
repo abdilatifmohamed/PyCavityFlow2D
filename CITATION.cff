@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "PyCavityFlow2D: lid-driven cavity flow solver validated against Ghia et al. (1982)"
+abstract: "A small Python solver for 2D lid-driven cavity flow (streamfunction-vorticity, finite differences), validated against the benchmark of Ghia, Ghia and Shin (1982) for Re 100 to 3200."
+authors:
+  - family-names: "Mohamed"
+    given-names: "Abdilatif Mohamednor"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: MIT
+repository-code: "https://github.com/abdilatifmohamed/PyCavityFlow2D"
+keywords: ["lid-driven cavity","CFD","incompressible flow","finite difference","Navier-Stokes","validation"]
