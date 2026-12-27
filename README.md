@@ -1,5 +1,7 @@
 # PyCavityFlow2D
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25677300.svg)](https://doi.org/10.5281/zenodo.25677300)
+
 A small Python solver for the classic lid-driven cavity: a square box of fluid whose
 top wall slides to the right. It's the standard first test for any incompressible
 CFD code, and I wrote this one to check my numerics against the benchmark of
