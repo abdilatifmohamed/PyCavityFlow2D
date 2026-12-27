@@ -6,9 +6,11 @@ import numpy as np
 
 DATA = Path(__file__).parent / "data"
 REYNOLDS = (100, 400, 1000, 3200, 5000, 7500, 10000)
-# Printed value that breaks the trend of its neighbours (v = -0.238 between -0.228 and -0.450);
-# kept in the data and the plots, left out of the error by default.
-OUTLIERS = {("v", 400): (0.9063,)}
+# Printed values that break the trend of their neighbours, most likely printing errors:
+#   v, Re 400,  x = 0.9063: -0.238 between -0.228 and -0.450
+#   u, Re 3200, y = 0.4531: -0.866 between -0.043 and -0.244
+# Kept in the data and marked in the plots, left out of the error by default.
+OUTLIERS = {("v", 400): (0.9063,), ("u", 3200): (0.4531,)}
 
 
 def ghia(component, re):

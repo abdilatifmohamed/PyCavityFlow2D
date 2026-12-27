@@ -84,7 +84,8 @@ def time_step(u, v, h, re, safety=0.8):
     return safety * min(limits)
 
 
-def solve(re=100.0, n=129, scheme="central", tol=1e-5, max_steps=300_000, report=200):
+def solve(re=100.0, n=129, scheme="central", tol=1e-5, max_steps=3_000_000, report=200,
+          progress=None):
     """Run to steady state; converged when max |d(omega)/dt| < tol (relative to the lid vorticity scale)."""
     h = 1.0 / (n - 1)
     omega = np.zeros((n, n))
@@ -101,6 +102,8 @@ def solve(re=100.0, n=129, scheme="central", tol=1e-5, max_steps=300_000, report
         if step % report == 0:
             residual = float(np.max(np.abs(rate))) * h     # scaled by the wall vorticity ~ 1/h
             history.append((step, residual))
+            if progress and step % (50 * report) == 0:
+                progress(step, residual)
             if not np.isfinite(residual):
                 raise FloatingPointError(f"diverged at step {step}")
             if residual < tol:

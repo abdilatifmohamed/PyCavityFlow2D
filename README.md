@@ -16,31 +16,49 @@ Ghia, Ghia and Shin (1982).
 - Thom's formula for the wall vorticity
 - Explicit time stepping until the flow stops changing
 
-All of it is in [cavity/solver.py](cavity/solver.py), about 130 lines.
+All of it is in [cavity/solver.py](cavity/solver.py), about 130 lines. Results are saved
+in `results/`, so long runs don't need repeating.
 
-## Results (129 × 129 grid)
-| Re | Run time | RMS error vs Ghia, u | RMS error vs Ghia, v |
-|---|---|---|---|
-| 100 | 14 s | 0.002 | 0.004 |
-| 400 | 15 s | 0.003 | 0.002 |
-| 1000 | 48 s | 0.008 | 0.006 |
+## Results
+| Re | Grid | Run time | RMS error vs Ghia, u | RMS error vs Ghia, v |
+|---|---|---|---|---|
+| 100 | 129 × 129 | 16 s | 0.002 | 0.004 |
+| 400 | 129 × 129 | 7 s | 0.003 | 0.002 |
+| 1000 | 129 × 129 | 27 s | 0.008 | 0.006 |
+| 3200 | 257 × 257 | 27 min | 0.012 | 0.013 |
 
 At Re 100 the main vortex strength is ψ = −0.1034, the same as Ghia's −0.1034.
+At Re 3200 a third small vortex shows up in the top-left corner, as Ghia also found.
 
-One of Ghia's printed points (v at x = 0.9063, Re 400) doesn't fit its neighbours
-and sits off every curve. I keep it in the plot but leave it out of the error.
+Two of Ghia's printed points don't fit their neighbours (v at x = 0.9063 for Re 400,
+u at y = 0.4531 for Re 3200) and look like printing errors. They're marked with a
+cross in the plot and left out of the error.
+
+I stopped at Re 3200. Above that this explicit solver gets very slow, and later
+studies found the cavity flow is no longer steady beyond Re ≈ 8000, so a steady
+solution there isn't meaningful.
+
+## Is it accurate?
+The error falls about 4 times each time the grid spacing halves, which is what a
+second-order method should do.
+
+![Grid convergence](images/grid_convergence.png)
 
 ## Run it
 ```
 pip install -r requirements.txt
-python run.py                  # Re 100, 400, 1000
+python run.py                  # Re 100, 400, 1000 and 3200 (the last takes ~30 min)
 python run.py --re 100 --n 65  # quick check, about a second
+python convergence.py          # grid convergence at Re 100
 python -m pytest               # tests
 ```
 
 ## Reference
 U. Ghia, K. N. Ghia and C. T. Shin, "High-Re solutions for incompressible flow using
 the Navier-Stokes equations and a multigrid method", *J. Comput. Phys.* 48 (1982) 387-411.
+
+F. Auteri, N. Parolini and L. Quartapelle, "Numerical investigation on the stability of
+singular driven cavity flow", *J. Comput. Phys.* 183 (2002) 1-25.
 
 ## License
 MIT. Made by Abdilatif Mohamednor Mohamed.
